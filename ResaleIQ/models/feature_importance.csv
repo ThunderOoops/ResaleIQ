@@ -1,0 +1,16 @@
+,importance
+numeric__screen_size,0.45223262083764953
+numeric__rear_camera_mp,0.19678101930616448
+numeric__internal_memory,0.1562060258190627
+numeric__weight,0.05346802131300156
+numeric__battery,0.03217954368538204
+numeric__days_used,0.031781424298247964
+numeric__front_camera_mp,0.01937089742238917
+numeric__ram,0.012770614816460548
+numeric__release_year,0.01147825782413347
+categorical__os_android,0.003185426860267865
+categorical__device_brand_lg,0.002654554893605951
+categorical__device_brand_samsung,0.002412261914511293
+categorical__4g_yes,0.0023514319860798165
+categorical__device_brand_others,0.002256663294784322
+categorical__4g_no,0.002235258719028579

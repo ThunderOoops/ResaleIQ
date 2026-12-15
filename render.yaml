@@ -1,0 +1,17 @@
+# Render Blueprint: deploys the FastAPI backend (free plan).
+services:
+  - type: web
+    name: resaleiq-api
+    runtime: python
+    plan: free
+    rootDir: ResaleIQ
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ALLOWED_ORIGINS
+        sync: false   # set to your Vercel URL, e.g. https://resaleiq.vercel.app
+      - key: ALLOWED_ORIGIN_REGEX
+        value: https://resaleiq.*\.vercel\.app   # lets Vercel preview URLs work too

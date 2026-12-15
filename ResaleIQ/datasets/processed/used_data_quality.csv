@@ -1,0 +1,16 @@
+,dtype,missing_count,missing_percent,distinct_count,iqr_outlier_count
+device_brand,str,0,0.0,34,
+os,str,0,0.0,4,
+screen_size,float64,0,0.0,142,450.0
+4g,str,0,0.0,2,
+5g,str,0,0.0,2,
+rear_camera_mp,float64,179,5.18,41,5.0
+front_camera_mp,float64,2,0.06,37,221.0
+internal_memory,float64,4,0.12,15,138.0
+ram,float64,4,0.12,12,635.0
+battery,float64,6,0.17,324,77.0
+weight,float64,7,0.2,555,368.0
+release_year,int64,0,0.0,8,0.0
+days_used,int64,0,0.0,924,0.0
+normalized_used_price,float64,0,0.0,3094,85.0
+normalized_new_price,float64,0,0.0,2988,66.0

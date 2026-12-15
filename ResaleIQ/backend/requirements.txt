@@ -1,0 +1,10 @@
+# Runtime dependencies for the API (kept small so it deploys on free tiers).
+# scikit-learn is pinned to the version the bundled model was trained with.
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+pydantic>=2.6,<3
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn==1.9.1
+scipy>=1.12,<2
+joblib>=1.3,<2
