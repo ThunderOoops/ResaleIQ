@@ -1,0 +1,29 @@
+diff --git a/ResaleIQ/backend/main.py b/ResaleIQ/backend/main.py
+index b7a8105..252f98a 100644
+--- a/ResaleIQ/backend/main.py
++++ b/ResaleIQ/backend/main.py
+@@ -2,6 +2,11 @@ from __future__ import annotations
+ 
+ import json
+ import os
++import sys
++from pathlib import Path as _Path
++
++# Make the project root importable no matter where the server is started from (e.g. Render).
++sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+ from functools import lru_cache
+ from pathlib import Path
+ from typing import Any
+diff --git a/render.yaml b/render.yaml
+index 098bb39..955d4a5 100644
+--- a/render.yaml
++++ b/render.yaml
+@@ -6,7 +6,7 @@ services:
+     plan: free
+     rootDir: ResaleIQ
+     buildCommand: pip install -r backend/requirements.txt
+-    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
++    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+     healthCheckPath: /api/health
+     envVars:
+       - key: PYTHON_VERSION

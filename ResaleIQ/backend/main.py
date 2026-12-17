@@ -2,6 +2,11 @@ from __future__ import annotations
 
 import json
 import os
+import sys
+from pathlib import Path as _Path
+
+# Make the project root importable no matter where the server is started from (e.g. Render).
+sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
