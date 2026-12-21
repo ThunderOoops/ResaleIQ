@@ -55,4 +55,9 @@ The deployed scikit-learn pipeline contains imputers, scaling, one-hot encoding,
 
 ## Deploy
 
-See [DEPLOY.md](DEPLOY.md) for the Vercel (frontend) + Render (backend) guide. The API reads `ALLOWED_ORIGINS`; the frontend reads `VITE_API_URL`.
+Render runs the AI service (`server/`), Vercel serves the website. See [DEPLOY.md](DEPLOY.md).
+
+## How the ₹ estimate works
+
+1. **Data model (in the browser):** resale value = launch price × share of launch price that used phones keep. Launch prices come from `cleaned_smartphone_specs.csv`; the share kept is learned from `cleaned_used_phones.csv`. `scripts/export_static_data.py` trains and exports it.
+2. **AI market check (Render, Cerebras):** an LLM receives the phone, launch price and the data model's estimate, and returns a market-aware value, range and short read. The server validates and range-checks it, caches it, and the site falls back to the data estimate if the AI is unavailable.

@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
 import { CircleHelp } from 'lucide-react'
+export { formatINR } from '../lib/data.js'
 
 export const ThemeContext = createContext('light')
 

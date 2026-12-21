@@ -1,1 +1,1 @@
-"""ResaleIQ API package."""
+"""API integration tests."""
